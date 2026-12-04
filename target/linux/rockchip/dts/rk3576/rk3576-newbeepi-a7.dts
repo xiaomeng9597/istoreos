@@ -17,8 +17,6 @@
 #include "rk3576-ip.dtsi"
 #include "rk3576-ip-rk806.dtsi"
 
-#include "rk3576-ramoops.dtsi"
-
 / {
 	model = "NewBeePi A7";
 	compatible = "newbeepi,a7", "rockchip,rk3576";
