@@ -197,6 +197,15 @@ $(call Device/Legacy/rk3576,$(1))
   DEVICE_PACKAGES += kmod-r8169 kmod-hwmon-pwmfan kmod-thermal kmod-rtw88-8822cs
 endef
 
+define Device/newbeepi_a7
+$(call Device/Legacy/rk3576,$(1))
+  DEVICE_VENDOR := NEWBEEPI
+  DEVICE_MODEL := A7
+  DEVICE_DTS := rk3576/rk3576-newbeepi-a7
+  DEVICE_PACKAGES += kmod-r8169 kmod-nvme kmod-ata-ahci-dwc kmod-hwmon-pwmfan kmod-thermal
+endef
+TARGET_DEVICES += newbeepi_a7
+
 
 # RK3588
 
