@@ -253,10 +253,15 @@
 	 * pcie0 与 pcie1 各自一个 BUCK,但使能脚共用同一个 GPIO4_A1(高有效),
 	 * gpiolib 同一 GPIO 不能被 request 两次,故只建一个 regulator,
 	 * 两个 PCIE 控制器都引用它(引用计数)。
+	 * TF 卡供电也挂在这条 BUCK 输出上,所以必须 boot-on + always-on,
+	 * 由 regulator 核心开机拉高 EN 并保持,避免无 M2 时 PCIe 驱动不使能
+	 * 导致 TF 卡无电。
 	 */
 	vcc3v3_pcie: regulator-vcc3v3-pcie {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc3v3_pcie";
+		regulator-boot-on;
+		regulator-always-on;
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 		enable-active-high;
