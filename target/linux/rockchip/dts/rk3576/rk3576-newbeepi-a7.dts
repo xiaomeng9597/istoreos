@@ -1183,6 +1183,14 @@ pwm0_2ch_0: pwm0-2ch-0 {
 	pinctrl-0 = <&pwm0m0_ch0>;
 };
 
+&rkvdec {
+	status = "okay";
+};
+
+&rkvdec_mmu {
+	status = "okay";
+};
+
 &rknpu {
 	rknpu-supply = <&vdd_npu_s0>;
 	status = "okay";
