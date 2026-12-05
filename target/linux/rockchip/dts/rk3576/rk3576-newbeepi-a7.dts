@@ -48,7 +48,7 @@
 		compatible = "pwm-fan";
 		#cooling-cells = <2>;
 		cooling-levels = <0 100 125 150 200 255>;
-		pwms = <&pwm2_8ch_3 0 60000 0>;
+		pwms = <&pwm2 0 60000 0>;
 	};
 
 	/*
