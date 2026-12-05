@@ -16,7 +16,6 @@
 #include <rockchip/rk3576.dtsi>
 #include "rk3576-patch.dtsi"
 #include "rk3576-ip.dtsi"
-#include "rk3576-ip-rk806.dtsi"
 
 / {
 	model = "NewBeePi A7";
@@ -1172,24 +1171,16 @@
 	status = "okay";
 };
 
-&pwm2_8ch_3 {
+pwm2_8ch_3: pwm2-8ch-3 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm2m1_ch3>;
 	status = "okay";
 };
 
-&pwm0_2ch_0 {
+pwm0_2ch_0: pwm0-2ch-0 {
 	status = "disabled";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm0m0_ch0>;
-};
-
-&vdec {
-	status = "okay";
-};
-
-&vdec_mmu {
-	status = "okay";
 };
 
 &rknpu {
