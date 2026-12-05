@@ -48,7 +48,7 @@
 		compatible = "pwm-fan";
 		#cooling-cells = <2>;
 		cooling-levels = <0 100 125 150 200 255>;
-		pwms = <&pwm2 0 60000 0>;
+		pwms = <&pwm2_8ch_3 0 60000 0>;
 	};
 
 	/*
@@ -339,6 +339,18 @@
 		post-power-on-delay-ms = <200>;
 		reset-gpios = <&gpio4 RK_PB0 GPIO_ACTIVE_LOW>;
 		status = "okay";
+	};
+
+	pwm2_8ch_3: pwm2-8ch-3 {
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwm2m1_ch3>;
+		status = "okay";
+	};
+
+	pwm0_2ch_0: pwm0-2ch-0 {
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwm0m0_ch0>;
+		status = "disabled";
 	};
 };
 
@@ -1169,18 +1181,6 @@
 
 &rng {
 	status = "okay";
-};
-
-&pwm2 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pwm2m1_ch3>;
-	status = "okay";
-};
-
-&pwm0 {
-	status = "disabled";
-	pinctrl-names = "default";
-	pinctrl-0 = <&pwm0m0_ch0>;
 };
 
 &rkvdec {
