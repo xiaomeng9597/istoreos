@@ -1171,13 +1171,13 @@
 	status = "okay";
 };
 
-pwm2_8ch_3: pwm2-8ch-3 {
+&pwm2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm2m1_ch3>;
 	status = "okay";
 };
 
-pwm0_2ch_0: pwm0-2ch-0 {
+&pwm0 {
 	status = "disabled";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm0m0_ch0>;
