@@ -30,7 +30,8 @@ rockchip_setup_interfaces()
 	radxa,rock-5t|\
 	xunlong,orangepi-5-plus|\
 	xunlong,orangepi-r1-plus|\
-	xunlong,orangepi-r1-plus-lts)
+	xunlong,orangepi-r1-plus-lts|\
+	newbeepi,a7)
 		ucidef_set_interfaces_lan_wan 'eth1' 'eth0'
 		;;
 	friendlyarm,nanopc-t6|\
