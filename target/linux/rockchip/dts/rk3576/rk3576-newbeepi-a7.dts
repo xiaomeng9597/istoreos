@@ -341,18 +341,6 @@
 		reset-gpios = <&gpio4 RK_PB0 GPIO_ACTIVE_LOW>;
 		status = "okay";
 	};
-
-	pwm2_8ch_3: pwm2-8ch-3 {
-		pinctrl-names = "default";
-		pinctrl-0 = <&pwm2m1_ch3>;
-		status = "okay";
-	};
-
-	pwm0_2ch_0: pwm0-2ch-0 {
-		pinctrl-names = "default";
-		pinctrl-0 = <&pwm0m0_ch0>;
-		status = "disabled";
-	};
 };
 
 &combphy0_ps {
@@ -480,7 +468,7 @@
 &i2c1 {
 	status = "okay";
 
-	pmic@23 {
+	rk806: pmic@23 {
 		compatible = "rockchip,rk806";
 		reg = <0x23>;
 		gpio-controller;
@@ -492,6 +480,7 @@
 			     &rk806_dvs1_null
 			     &rk806_dvs2_null
 			     &rk806_dvs3_null>;
+		rockchip,reset-mode = <1>;
 		system-power-controller;
 		vcc1-supply = <&vcc_sys>;
 		vcc2-supply = <&vcc_sys>;
@@ -1048,6 +1037,7 @@
 	no-sdio;
 	no-sd;
 	non-removable;
+	max-frequency = <200000000>;
 	mmc-hs400-1_8v;
 	mmc-hs400-enhanced-strobe;
 	full-pwr-cycle-in-suspend;
@@ -1181,6 +1171,34 @@
 };
 
 &rng {
+	status = "okay";
+};
+
+&pwm2_8ch_3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm2m1_ch3>;
+	status = "okay";
+};
+
+&pwm0_2ch_0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm0m0_ch0>;
+	status = "disabled";
+};
+
+&rkvenc0 {
+	status = "okay";
+};
+
+&rkvenc0_mmu {
+	status = "okay";
+};
+
+&rkvenc1 {
+	status = "okay";
+};
+
+&rkvenc1_mmu {
 	status = "okay";
 };
 
