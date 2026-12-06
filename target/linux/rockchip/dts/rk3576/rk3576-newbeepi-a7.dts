@@ -21,6 +21,7 @@
 / {
 	model = "NewBeePi A7";
 	compatible = "newbeepi,a7", "rockchip,rk3576";
+	eth_order = "2a220000.ethernet,2a230000.ethernet";
 
 	aliases {
 		ethernet0 = &gmac0;
@@ -468,7 +469,7 @@
 &i2c1 {
 	status = "okay";
 
-	pmic@23 {
+	rk806: pmic@23 {
 		compatible = "rockchip,rk806";
 		reg = <0x23>;
 		gpio-controller;
@@ -480,6 +481,7 @@
 			     &rk806_dvs1_null
 			     &rk806_dvs2_null
 			     &rk806_dvs3_null>;
+		rockchip,reset-mode = <1>;
 		system-power-controller;
 		vcc1-supply = <&vcc_sys>;
 		vcc2-supply = <&vcc_sys>;
@@ -946,6 +948,7 @@
 	no-sdio;
 	no-sd;
 	non-removable;
+	max-frequency = <200000000>;
 	mmc-hs400-1_8v;
 	mmc-hs400-enhanced-strobe;
 	full-pwr-cycle-in-suspend;
@@ -1089,16 +1092,32 @@
 };
 
 &pwm0_2ch_0 {
-	status = "disabled";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm0m0_ch0>;
+	status = "disabled";
 };
 
-&vdec {
+&rkvenc0 {
 	status = "okay";
 };
 
-&vdec_mmu {
+&rkvenc0_mmu {
+	status = "okay";
+};
+
+&rkvenc1 {
+	status = "okay";
+};
+
+&rkvenc1_mmu {
+	status = "okay";
+};
+
+&rkvdec {
+	status = "okay";
+};
+
+&rkvdec_mmu {
 	status = "okay";
 };
 
