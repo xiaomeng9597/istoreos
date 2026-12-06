@@ -20,6 +20,7 @@
 / {
 	model = "NewBeePi A7";
 	compatible = "newbeepi,a7", "rockchip,rk3576";
+	eth_order = "2a220000.ethernet,2a230000.ethernet";
 
 	aliases {
 		ethernet0 = &gmac0;
