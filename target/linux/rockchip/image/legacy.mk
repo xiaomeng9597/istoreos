@@ -199,10 +199,10 @@ endef
 
 define Device/newbeepi_a7
 $(call Device/Legacy/rk3576,$(1))
-  DEVICE_VENDOR := NEWBEEPI
+  DEVICE_VENDOR := NewBeePi
   DEVICE_MODEL := A7
   DEVICE_DTS := rk3576/rk3576-newbeepi-a7
-  DEVICE_PACKAGES += kmod-r8169 kmod-nvme kmod-ata-ahci-dwc kmod-hwmon-pwmfan kmod-thermal
+  DEVICE_PACKAGES += kmod-r8169 kmod-nvme kmod-ata-ahci-dwc kmod-hwmon-pwmfan kmod-thermal kmod-aic8800s wpad-basic-mbedtls
 endef
 TARGET_DEVICES += newbeepi_a7
 
